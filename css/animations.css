@@ -1,0 +1,195 @@
+/* ==========================================================================
+   CYRUS HACKATHON - MAGICAL KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+/* Intro Spell Circle Rotation */
+@keyframes rotateSpellCircle {
+  0% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 15px var(--color-gold-glow));
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+    filter: drop-shadow(0 0 30px var(--color-gold-glow));
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    filter: drop-shadow(0 0 15px var(--color-gold-glow));
+  }
+}
+
+.rotate-spell-circle {
+  animation: rotateSpellCircle 20s linear infinite;
+}
+
+/* Text Fade & Entrance */
+@keyframes introTextFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introBtnAppear {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Floating Candle Gentle Bobbing */
+@keyframes candleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+.floating-candle-item {
+  animation: candleFloat 4s ease-in-out infinite;
+}
+
+/* Flame Flicker Effect */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 8px #ffaa00) drop-shadow(0 0 15px #ff5500);
+  }
+  25% {
+    transform: scale(1.08) skewX(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(0.95) skewX(2deg);
+    opacity: 0.88;
+    filter: drop-shadow(0 0 12px #ffbb00) drop-shadow(0 0 20px #ff3300);
+  }
+  75% {
+    transform: scale(1.04) skewX(-1deg);
+    opacity: 0.96;
+  }
+}
+
+.candle-flame-element {
+  animation: flameFlicker 0.4s ease-in-out infinite alternate;
+}
+
+/* Flying Golden Orb / Snitch Wisp */
+@keyframes orbFlyby {
+  0% {
+    top: 15%;
+    left: -60px;
+    transform: scale(0.8) rotate(0deg);
+  }
+  25% {
+    top: 35%;
+    left: 30vw;
+    transform: scale(1.1) rotate(45deg);
+  }
+  50% {
+    top: 10%;
+    left: 60vw;
+    transform: scale(0.9) rotate(-30deg);
+  }
+  75% {
+    top: 45%;
+    left: 85vw;
+    transform: scale(1.2) rotate(60deg);
+  }
+  100% {
+    top: 25%;
+    left: 105vw;
+    transform: scale(0.8) rotate(0deg);
+  }
+}
+
+.flying-golden-orb {
+  position: fixed;
+  z-index: 500;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, var(--color-gold-glow), var(--color-gold-deep));
+  border-radius: 50%;
+  box-shadow: var(--glow-gold-lg);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: orbFlyby 14s linear infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flying-golden-orb::before,
+.flying-golden-orb::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  top: 14px;
+}
+
+.flying-golden-orb::before {
+  left: -16px;
+  transform: rotate(-25deg);
+  animation: wingFlap 0.15s ease-in-out infinite alternate;
+}
+
+.flying-golden-orb::after {
+  right: -16px;
+  transform: rotate(25deg);
+  animation: wingFlap 0.15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes wingFlap {
+  from { transform: translateY(-3px) scaleY(1); }
+  to { transform: translateY(3px) scaleY(0.4); }
+}
+
+/* Glowing Runic Pulse */
+@keyframes runicPulse {
+  0%, 100% {
+    opacity: 0.4;
+    text-shadow: 0 0 5px var(--color-gold-primary);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px var(--color-gold-glow), 0 0 35px var(--color-arcane-cyan);
+  }
+}
+
+.runic-text-glow {
+  animation: runicPulse 3s ease-in-out infinite;
+}
+
+/* Footprint Glow for Timeline */
+@keyframes footprintFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: drop-shadow(0 0 2px var(--color-gold-glow));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 12px var(--color-gold-glow));
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+.footprint-active {
+  animation: footprintFade 0.6s ease forwards;
+}
+
+/* Simple Fade In Utility */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

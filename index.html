@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYRUS 2026 | Organized by CODECELL (VESIT)</title>
+  <meta name="description" content="CYRUS 2026—a premier magical fantasy hackathon organized by Codecell, the flagship technical committee of VESIT. Compete for 70,000 in prizes.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Custom Magic Wand Cursor (Desktop) -->
+  <div id="wand-cursor">
+    <div class="wand-tip-glow"></div>
+  </div>
+
+  <!-- Background Particle & Fog Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Flying Golden Orb / Snitch Wisp (Interactive Easter Egg) -->
+  <div id="golden-flying-orb" class="flying-golden-orb" title="Catch the Flying Arcane Orb!">
+    <span>✨</span>
+  </div>
+
+  <!-- FLOATING TOP-RIGHT AUDIO CONTROL WIDGET (BELL ICON ONLY) -->
+  <div class="fixed-audio-widget-container">
+    <button id="audio-toggle-btn" class="fixed-audio-btn" title="Toggle Ambient Arcane Music" aria-label="Toggle Audio">🔕</button>
+  </div>
+
+  <!-- 1. LANDING INTRO EXPERIENCE OVERLAY -->
+  <div id="intro-overlay">
+    <div class="spell-circle-container">
+      <svg class="spell-circle-svg rotate-spell-circle" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#f3c669" stroke-width="2" stroke-dasharray="8 4"/>
+        <circle cx="100" cy="100" r="75" fill="none" stroke="#00f2fe" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#f3c669" stroke-width="1"/>
+        <polygon points="100,10 177,145 22,145" fill="none" stroke="#f3c669" stroke-width="1.5" transform="rotate(0 100 100)"/>
+        <polygon points="100,10 177,145 22,145" fill="none" stroke="#a855f7" stroke-width="1.5" transform="rotate(180 100 100)"/>
+        <text x="100" y="105" text-anchor="middle" fill="#ffd700" font-family="'MedievalSharp', serif" font-size="14">᚛ ᚴ ᚤ ᚱ ᚢ ᚄ ᚜</text>
+      </svg>
+    </div>
+
+    <!-- CODECELL PRESENTS BRANDING -->
+    <p class="intro-presents-tag">✦ CODECELL (VESIT) PRESENTS ✦</p>
+    <h1 class="intro-brand-title">CYRUS</h1>
+    <p class="intro-subtitle">THE GRAND ACADEMY OF ARCANE INNOVATION</p>
+    <button id="begin-journey-btn" class="begin-journey-btn">Begin Your Journey ✦</button>
+  </div>
+
+  <!-- DE-CONGESTED FLOATING MAGICAL MAP NAVIGATION -->
+  <nav class="magical-nav">
+    <a href="#great-hall" class="nav-brand-group">
+      <span class="brand-codecell-badge">CODECELL</span>
+      <span class="nav-brand-title">CYRUS</span>
+    </a>
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">☰</button>
+    <ul class="nav-links">
+      <li><a href="#great-hall" class="nav-link active">Great Hall</a></li>
+      <li><a href="#the-library" class="nav-link">The Library</a></li>
+      <li><a href="#hall-of-trials" class="nav-link">Hall of Trials</a></li>
+      <li><a href="#chamber-of-time" class="nav-link">Marauder's Map</a></li>
+      <li><a href="#grand-tournament" class="nav-link">Tournament</a></li>
+      <li><a href="#the-guild" class="nav-link">The Guild</a></li>
+      <li><a href="#owl-post" class="nav-link">Owl Post</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="main-wrapper">
+
+    <!-- SECTION 1: THE GREAT HALL (HERO SECTION) -->
+    <section id="great-hall" class="castle-section">
+      <div class="hero-codecell-presents">✦ CODECELL PRESENTS ✦</div>
+      <h1 class="hero-main-title">CYRUS 2026</h1>
+      
+      <p class="hero-tagline">"Where Code Manifests as Pure Magic"</p>
+      <p class="hero-description">
+        Organized by <strong>Codecell—VESIT's premier technical committee</strong>. Step into the enchanted castle of CYRUS, assemble your guild of sorcerers, engineer revolutionary arcane artifacts, and compete in the ultimate fantasy hackathon.
+      </p>
+
+      <!-- Live Countdown Timer -->
+      <div class="countdown-container">
+        <div class="countdown-box">
+          <span id="count-days" class="countdown-num">72</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span id="count-hours" class="countdown-num">14</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span id="count-mins" class="countdown-num">38</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span id="count-secs" class="countdown-num">45</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-group">
+        <a href="#register-modal" id="register-scroll-btn" class="btn-primary-magical">
+          📜 Claim Your Scroll (Register)
+        </a>
+        <a href="#chamber-of-time" class="btn-secondary-magical">
+          🗺️ Open Marauder's Map
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE LIBRARY (OPTIMIZED 3D DUAL-PAGE GRIMOIRE CODEX) -->
+    <section id="the-library" class="castle-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <span>📜 THE ARCANUM ARCHIVES • VESIT CODECELL</span>
+          <span id="hidden-golden-key" style="cursor:pointer; margin-left:10px;" title="A mysterious golden key is tucked behind the books!">🗝️</span>
+        </div>
+        <h2 class="section-title">The Arcanum Library</h2>
+        <p class="section-subtitle">
+          Turn the pages of the open Grimoire Codex to explore lore, rules, and secrets of CYRUS.
+        </p>
+      </div>
+
+      <div class="grimoire-interactive-container">
+        <div class="grimoire-codex-book">
+          
+          <!-- LEFT PAGE: INDEX & LIVE SEARCH -->
+          <div class="grimoire-left-page">
+            <div>
+              <h3 class="toc-title-heading">
+                📖 Table of Contents
+              </h3>
+              
+              <!-- Arcane Live Search Input -->
+              <div class="grimoire-search-box">
+                <span class="grimoire-search-icon">🔍</span>
+                <input type="text" id="grimoire-search-input" class="grimoire-search-input" placeholder="Search the archives...">
+              </div>
+
+              <!-- Chapter Selection List -->
+              <ul class="chapter-nav-list" id="chapter-list">
+                <li class="chapter-nav-item active" data-chapter="chap-lore">
+                  <span>CHAPTER I: The Chronicle</span>
+                  <span class="chapter-runic-num">ᚴ</span>
+                </li>
+                <li class="chapter-nav-item" data-chapter="chap-entry">
+                  <span>CHAPTER II: Sorcerer Eligibility</span>
+                  <span class="chapter-runic-num">ᚤ</span>
+                </li>
+                <li class="chapter-nav-item" data-chapter="chap-rules">
+                  <span>CHAPTER III: Arcane Rules</span>
+                  <span class="chapter-runic-num">ᚱ</span>
+                </li>
+                <li class="chapter-nav-item" data-chapter="chap-codecell">
+                  <span>CHAPTER IV: About Codecell</span>
+                  <span class="chapter-runic-num">ᚢ</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Live Spell Incantation Generator -->
+            <div class="spell-generator-card">
+              <button id="cast-grimoire-spell-btn" class="cast-spell-btn">
+                ✨ Cast Random Incantation
+              </button>
+              <div id="spell-generator-output" class="generated-spell-result">
+                Click to summon ancient runes...
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT PAGE: CHAPTER CONTENT DISPLAY -->
+          <div class="grimoire-right-page">
+            
+            <!-- Chapter 1 -->
+            <div id="chap-lore" class="grimoire-chapter-content active">
+              <h3 class="chapter-heading">Chapter I: The Chronicle of CYRUS</h3>
+              <p class="chapter-text-body">
+                Organized by <strong>Codecell (VESIT)</strong>, CYRUS is an immersive realm where software engineering meets magical alchemy. Once every year, the enchanted castle doors open to welcome sorcerers, creators, and problem-solvers.
+              </p>
+              <p class="chapter-text-body">
+                Here, lines of code become glowing runes, algorithms weave complex enchantments, and your creations shape the future of human technology.
+              </p>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div id="chap-entry" class="grimoire-chapter-content">
+              <h3 class="chapter-heading">Chapter II: Eligible Sorcerers & Guilds</h3>
+              <p class="chapter-text-body">Whether you are a solo apprentice or a team of master enchanters, all seekers of knowledge are welcome:</p>
+              <ul class="chapter-bullets-list">
+                <li><strong>Apprentices & Students:</strong> Undergraduates, graduates, and self-taught wizards.</li>
+                <li><strong>Guild Formations:</strong> Teams of 1 to 4 spellcasters.</li>
+                <li><strong>Free Passage:</strong> Admission, meals, swag, and housing scrolls provided free by Codecell.</li>
+              </ul>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div id="chap-rules" class="grimoire-chapter-content">
+              <h3 class="chapter-heading">Chapter III: The Sacred Arcane Codex</h3>
+              <ul class="chapter-bullets-list">
+                <li><strong>Original Incantations:</strong> All code must be forged during the 36-hour sprint.</li>
+                <li><strong>Open Source Grimoires:</strong> Pre-existing open-source libraries may be summoned as ingredients.</li>
+                <li><strong>Honor Code:</strong> Dark magic, malicious exploits, or harassment will result in immediate banishment.</li>
+              </ul>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div id="chap-codecell" class="grimoire-chapter-content">
+              <h3 class="chapter-heading">Chapter IV: About Codecell (VESIT)</h3>
+              <p class="chapter-text-body">
+                <strong>Codecell</strong> is the official technical committee of <strong>Vivekanand Education Society's Institute of Technology (VESIT)</strong>. Dedicated to fostering competitive programming, open-source innovation, and elite hackathons, Codecell empowers students to push the boundaries of technology.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE HALL OF TRIALS (HACKATHON TRACKS) -->
+    <section id="hall-of-trials" class="castle-section">
+      <div class="section-header">
+        <div class="section-tag">⚔️ CHOOSE YOUR PATH</div>
+        <h2 class="section-title">The Hall of Trials</h2>
+        <p class="section-subtitle">
+          Test your mastery in five legendary track trials, each guarded by an enchanted artifact of immense power.
+        </p>
+      </div>
+
+      <div class="trials-grid">
+        <!-- Trial 1 -->
+        <div class="trial-artifact-card">
+          <div>
+            <div class="artifact-icon-box">🔮</div>
+            <span class="trial-artifact-name">ARTIFACT: THE CRYSTAL OF FORESIGHT</span>
+            <h3 class="trial-title">Arcane AI & Intelligence</h3>
+            <p class="trial-desc">
+              Harness LLMs, autonomous agent swarms, machine learning vision, and predictive sorcery to solve real-world grand challenges.
+            </p>
+          </div>
+          <ul class="trial-perks-list">
+            <li>✦ Best Agentic Workflow</li>
+            <li>✦ Generative Fantasy Media</li>
+            <li>✦ Track Winner Awards</li>
+          </ul>
+        </div>
+
+        <!-- Trial 2 -->
+        <div class="trial-artifact-card">
+          <div>
+            <div class="artifact-icon-box">⚗️</div>
+            <span class="trial-artifact-name">ARTIFACT: THE PHILOSOPHER'S TRANSMUTER</span>
+            <h3 class="trial-title">Alchemical Web & Apps</h3>
+            <p class="trial-desc">
+              Craft ultra-responsive, beautiful web platforms, progressive web apps, and user experiences that leave visitors spellbound.
+            </p>
+          </div>
+          <ul class="trial-perks-list">
+            <li>✦ Awwwards-Level UI Design</li>
+            <li>✦ Real-time Collaboration</li>
+            <li>✦ Track Winner Awards</li>
+          </ul>
+        </div>
+
+        <!-- Trial 3 -->
+        <div class="trial-artifact-card">
+          <div>
+            <div class="artifact-icon-box">🛡️</div>
+            <span class="trial-artifact-name">ARTIFACT: THE AEGIS WARD</span>
+            <h3 class="trial-title">Transmutation Cyber Security</h3>
+            <p class="trial-desc">
+              Forge impenetrable cryptographic shields, privacy-preserving zero-knowledge proofs, and defensive ward security systems.
+            </p>
+          </div>
+          <ul class="trial-perks-list">
+            <li>✦ Zero-Knowledge Proofs</li>
+            <li>✦ Threat Prevention & Auditing</li>
+            <li>✦ Track Winner Awards</li>
+          </ul>
+        </div>
+
+        <!-- Trial 4 -->
+        <div class="trial-artifact-card">
+          <div>
+            <div class="artifact-icon-box">👓</div>
+            <span class="trial-artifact-name">ARTIFACT: THE ASTRAL LENS</span>
+            <h3 class="trial-title">Spatial & AR/VR Enchantments</h3>
+            <p class="trial-desc">
+              Merge the physical world with mystical digital dimensions using Apple Vision Pro, WebXR, 3D Canvas, and spatial audio.
+            </p>
+          </div>
+          <ul class="trial-perks-list">
+            <li>✦ Immersive 3D Worlds</li>
+            <li>✦ Gesture & Spatial Audio</li>
+            <li>✦ Track Winner Awards</li>
+          </ul>
+        </div>
+
+        <!-- Trial 5 -->
+        <div class="trial-artifact-card">
+          <div>
+            <div class="artifact-icon-box">⏳</div>
+            <span class="trial-artifact-name">ARTIFACT: THE CHRONO MATRIX</span>
+            <h3 class="trial-title">Quantum & Infrastructure</h3>
+            <p class="trial-desc">
+              Build lightning-fast cloud architectures, edge computing networks, decentralized protocols, and high-performance algorithms.
+            </p>
+          </div>
+          <ul class="trial-perks-list">
+            <li>✦ Ultra-Low Latency Pipelines</li>
+            <li>✦ Decentralized Infrastructure</li>
+            <li>✦ Track Winner Awards</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE CHAMBER OF TIME (VERTICAL UNFOLDING MARAUDER'S MAP) -->
+    <section id="chamber-of-time" class="castle-section">
+      <div class="section-header">
+        <div class="section-tag">🗺️ MESSRS. CODECELL & VESIT PRESENT</div>
+        <h2 class="section-title">The Marauder's Map of Time</h2>
+        <p class="section-subtitle">
+          "I solemnly swear that I am up to no good." Scroll down to watch the ancient map unfold before your eyes.
+        </p>
+      </div>
+
+      <!-- MAP CONTAINER WITH UNFOLDING ANIMATION -->
+      <div id="marauders-map" class="marauders-map-container">
+        <div class="marauders-map-header">
+          <div class="marauders-banner-tag">✦ CODECELL ACADEMY VERTICAL MAP ✦</div>
+          <h3 class="marauders-map-title">The Map of CYRUS Milestones</h3>
+          <p class="marauders-quote">"Mischief Managed — The Journey of 36 Hours"</p>
+        </div>
+
+        <!-- VERTICAL TIMELINE FLOW -->
+        <div class="marauders-vertical-timeline">
+          
+          <!-- Milestone 1 -->
+          <div class="marauders-vertical-card milestone-card">
+            <span class="ink-stamp-badge">LOCATION 01: GREAT HALL GATES</span>
+            <h4 class="marauders-card-title">Dispatch of Invitations</h4>
+            <div class="marauders-card-date">September 1, 2026</div>
+            <p class="marauders-card-desc">
+              Registration opens worldwide. Scrolls dispatched via owl post by Codecell.
+            </p>
+            <div class="vertical-footprints-path">
+              <span>👣</span> <span>👣</span> <span>👣</span>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="marauders-vertical-card milestone-card">
+            <span class="ink-stamp-badge">LOCATION 02: KEYNOTE CHAMBER</span>
+            <h4 class="marauders-card-title">Opening Keynote Ritual</h4>
+            <div class="marauders-card-date">October 31, 2026 • 18:00 EST</div>
+            <p class="marauders-card-desc">
+              The enchanted castle barrier parts! Keynote address and track prompts unveiled.
+            </p>
+            <div class="vertical-footprints-path">
+              <span>👣</span> <span>👣</span> <span>👣</span>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="marauders-vertical-card milestone-card">
+            <span class="ink-stamp-badge">LOCATION 03: ALCHEMICAL LABS</span>
+            <h4 class="marauders-card-title">The 36-Hour Hackathon</h4>
+            <div class="marauders-card-date">Nov 1 - Nov 2, 2026</div>
+            <p class="marauders-card-desc">
+              Non-stop spellcasting sprint, midnight feasts, and mentor council office hours.
+            </p>
+            <div class="vertical-footprints-path">
+              <span>👣</span> <span>👣</span> <span>👣</span>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="marauders-vertical-card milestone-card">
+            <span class="ink-stamp-badge">LOCATION 04: SANCTUM TOWER</span>
+            <h4 class="marauders-card-title">Grand Finale & Crowning</h4>
+            <div class="marauders-card-date">November 2, 2026 • 15:00 EST</div>
+            <p class="marauders-card-desc">
+              Project showcase before the High Council and crowning of CYRUS 2026 Champions!
+            </p>
+            <div class="vertical-footprints-path">
+              <span>👣</span> <span>👣</span> <span>👣</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THE GRAND TOURNAMENT (JUST PRIZE POOL 70,000 & GOODIES) -->
+    <section id="grand-tournament" class="castle-section">
+      <div class="section-header">
+        <div class="section-tag">🏆 REWARDS</div>
+        <h2 class="section-title">The Grand Tournament</h2>
+      </div>
+
+      <div class="prizes-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 850px;">
+        
+        <!-- CARD 1: PRIZE POOL 70,000 -->
+        <div class="prize-chest-card featured">
+          <div class="prize-relic-icon">👑</div>
+          <h3 class="prize-rank-title">Prize Pool</h3>
+          <div class="prize-amount" style="font-size:3.2rem; color:var(--color-gold-glow);">₹70,000</div>
+        </div>
+
+        <!-- CARD 2: GOODIES -->
+        <div class="prize-chest-card" style="border-color:var(--color-arcane-cyan);">
+          <div class="prize-relic-icon">🎁</div>
+          <h3 class="prize-rank-title" style="color:var(--color-arcane-cyan);">Goodies</h3>
+          <div class="prize-amount" style="font-size:2rem; color:var(--color-gold-primary);">For All Participants</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: THE GUILD (MENTORS & ORGANIZERS) -->
+    <section id="the-guild" class="castle-section">
+      <div class="section-header">
+        <div class="section-tag">🔮 CODECELL MENTORS & HIGH COUNCIL</div>
+        <h2 class="section-title">The Guild Archmages</h2>
+        <p class="section-subtitle">
+          Meet the Codecell mentors and judges who will guide your journey through CYRUS.
+        </p>
+      </div>
+
+      <div class="guild-grid">
+        <!-- Mentor 1 -->
+        <div class="mentor-portrait-card">
+          <div class="portrait-frame-wrapper">
+            <div class="portrait-img-box">
+              <svg class="portrait-avatar-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#121630"/>
+                <polygon points="50,15 25,55 75,55" fill="#f3c669"/>
+                <circle cx="50" cy="45" r="14" fill="#e8d7b5"/>
+                <circle cx="44" cy="43" r="3" fill="#060710"/>
+                <circle cx="56" cy="43" r="3" fill="#060710"/>
+                <path d="M40,56 Q50,75 60,56 Z" fill="#ffffff"/>
+              </svg>
+            </div>
+            <h3 class="mentor-name">High Archmage Aethelgard</h3>
+            <span class="mentor-role">Chief AI Scientist & Codecell Lead</span>
+          </div>
+        </div>
+
+        <!-- Mentor 2 -->
+        <div class="mentor-portrait-card">
+          <div class="portrait-frame-wrapper">
+            <div class="portrait-img-box">
+              <svg class="portrait-avatar-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#181328"/>
+                <polygon points="50,12 30,50 70,50" fill="#a855f7"/>
+                <circle cx="50" cy="44" r="14" fill="#f6ebd4"/>
+                <circle cx="44" cy="42" r="3" fill="#00f2fe"/>
+                <circle cx="56" cy="42" r="3" fill="#00f2fe"/>
+                <path d="M42,54 Q50,66 58,54 Z" fill="#e8d7b5"/>
+              </svg>
+            </div>
+            <h3 class="mentor-name">Lady Seraphina Vance</h3>
+            <span class="mentor-role">Principal Systems Enchanter</span>
+          </div>
+        </div>
+
+        <!-- Mentor 3 -->
+        <div class="mentor-portrait-card">
+          <div class="portrait-frame-wrapper">
+            <div class="portrait-img-box">
+              <svg class="portrait-avatar-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#0b1e28"/>
+                <polygon points="50,14 22,54 78,54" fill="#38bdf8"/>
+                <circle cx="50" cy="45" r="14" fill="#e8d7b5"/>
+                <circle cx="43" cy="43" r="3" fill="#060710"/>
+                <circle cx="57" cy="43" r="3" fill="#060710"/>
+              </svg>
+            </div>
+            <h3 class="mentor-name">Lord Kaelen Thorne</h3>
+            <span class="mentor-role">Director of Spatial Sorcery</span>
+          </div>
+        </div>
+
+        <!-- Mentor 4 -->
+        <div class="mentor-portrait-card">
+          <div class="portrait-frame-wrapper">
+            <div class="portrait-img-box">
+              <svg class="portrait-avatar-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#201018"/>
+                <polygon points="50,15 26,52 74,52" fill="#f43f5e"/>
+                <circle cx="50" cy="44" r="14" fill="#f6ebd4"/>
+                <circle cx="44" cy="42" r="3" fill="#ffd700"/>
+                <circle cx="56" cy="42" r="3" fill="#ffd700"/>
+              </svg>
+            </div>
+            <h3 class="mentor-name">Professor Evelyn Drake</h3>
+            <span class="mentor-role">Cyber Security Warden</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: THE OWL POST (FAQ & CONTACT) -->
+    <section id="owl-post" class="castle-section">
+      <div class="section-header">
+        <div class="section-tag">🦉 MESSAGES FROM THE TOWER</div>
+        <h2 class="section-title">The Owl Post</h2>
+        <p class="section-subtitle">
+          Break the wax seal on any letter to read answers to common inquiries or send your owl dispatch to Codecell.
+        </p>
+      </div>
+
+      <div class="owl-post-container">
+        <!-- FAQ Accordion -->
+        <div class="faq-letters-list">
+
+          <!-- FAQ 1 -->
+          <div class="wax-sealed-letter">
+            <div class="letter-header">
+              <div class="wax-seal-badge">C</div>
+              <h4 class="letter-question">What is the cost of entering CYRUS 2026?</h4>
+            </div>
+            <div class="letter-body-answer">
+              Admission is 100% free! Codecell & VESIT provide meals, snacks, wizard robes/swag, high-speed Wi-Fi, and overnight sleeping quarters for all accepted spellcasters.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="wax-sealed-letter">
+            <div class="letter-header">
+              <div class="wax-seal-badge">C</div>
+              <h4 class="letter-question">What if I do not have a guild team yet?</h4>
+            </div>
+            <div class="letter-body-answer">
+              Fear not! Codecell hosts a Guild Formation Ceremony on Discord prior to the event, as well as an in-person mixer at the Great Hall on Day 1.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="wax-sealed-letter">
+            <div class="letter-header">
+              <div class="wax-seal-badge">C</div>
+              <h4 class="letter-question">Can I build anything I desire?</h4>
+            </div>
+            <div class="letter-body-answer">
+              Yes! As long as your project fits within one of our five track trials and adheres to our Honor Code, you may use any programming language or framework.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="wax-sealed-letter">
+            <div class="letter-header">
+              <div class="wax-seal-badge">C</div>
+              <h4 class="letter-question">Who is Codecell VESIT?</h4>
+            </div>
+            <div class="letter-body-answer">
+              Codecell is the official technical committee of Vivekanand Education Society's Institute of Technology (VESIT), passionate about coding, innovation, and developer communities.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Dispatch Form -->
+        <div class="owl-dispatch-card">
+          <h3 class="dispatch-title">Dispatch to Codecell</h3>
+          <p class="dispatch-subtitle">Have a question for the Codecell team? Send us a scroll letter!</p>
+          <form id="contact-form">
+            <div class="magic-input-group">
+              <label for="c-name">Wizard / Sorcerer Name</label>
+              <input type="text" id="c-name" class="magic-input-field" placeholder="e.g., Merlin of VESIT" required>
+            </div>
+            <div class="magic-input-group">
+              <label for="c-email">Crystal Scroll Email</label>
+              <input type="email" id="c-email" class="magic-input-field" placeholder="sorcerer@ves.ac.in" required>
+            </div>
+            <div class="magic-input-group">
+              <label for="c-msg">Your Message to Codecell</label>
+              <textarea id="c-msg" class="magic-input-field" rows="4" placeholder="Write your inquiry here..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary-magical" style="width:100%; justify-content:center;">
+              🦉 Dispatch Owl Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ENCHANTED CODECELL FOOTER -->
+  <footer class="magical-footer">
+    <h3 class="footer-brand">CYRUS 2026</h3>
+    <p class="footer-subtitle">Organized with Magic & Code by CODECELL — VESIT</p>
+    
+    <ul class="footer-links-group">
+      <li><a href="#great-hall" class="footer-link">Great Hall</a></li>
+      <li><a href="#the-library" class="footer-link">The Library</a></li>
+      <li><a href="#hall-of-trials" class="footer-link">Hall of Trials</a></li>
+      <li><a href="#chamber-of-time" class="footer-link">Marauder's Map</a></li>
+      <li><a href="#grand-tournament" class="footer-link">Tournament</a></li>
+      <li><a href="#the-guild" class="footer-link">The Guild</a></li>
+    </ul>
+
+    <p class="footer-copyright-text">
+      © 2026 <strong>CYRUS</strong>. All Rights Reserved. Organised by <strong>Codecell</strong>, the flagship technical committee of <strong>Vivekanand Education Society's Institute of Technology (VESIT)</strong>. <br>
+      <em>"Crafted with pure magic, innovative algorithms, and creative syntax."</em>
+    </p>
+  </footer>
+
+  <!-- MODAL: REGISTRATION SCROLL -->
+  <div id="register-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <button id="close-reg-modal" class="modal-close-btn">&times;</button>
+      <h2 style="font-family:var(--font-display); color:var(--color-gold-primary); margin-bottom:8px;">
+        📜 Claim Your Invitation Scroll
+      </h2>
+      <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:20px;">
+        CYRUS 2026 • Organized by Codecell (VESIT)
+      </p>
+
+      <form id="register-form">
+        <div class="magic-input-group" style="text-align:left;">
+          <label for="r-name">Full Name</label>
+          <input type="text" id="r-name" class="magic-input-field" placeholder="First & Last Name" required>
+        </div>
+        <div class="magic-input-group" style="text-align:left;">
+          <label for="r-email">Email Address</label>
+          <input type="email" id="r-email" class="magic-input-field" placeholder="you@ves.ac.in" required>
+        </div>
+        <div class="magic-input-group" style="text-align:left;">
+          <label for="r-track">Preferred Arcane Trial Track</label>
+          <select id="r-track" class="magic-input-field" style="background:#ffffff; color:#2c1d11;" required>
+            <option value="ai">🔮 Arcane AI & Intelligence</option>
+            <option value="web">⚗️ Alchemical Web & Apps</option>
+            <option value="sec">🛡️ Transmutation Cyber Security</option>
+            <option value="ar">👓 Spatial & AR/VR Enchantments</option>
+            <option value="quantum">⏳ Quantum & Infrastructure</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary-magical" style="width:100%; justify-content:center; margin-top:10px;">
+          ✦ Seal & Send Application Scroll ✦
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SECRET SANCTUM (EASTER EGG UNLOCKED BY GOLDEN KEY) -->
+  <div id="secret-sanctum-modal" class="modal-backdrop">
+    <div class="modal-window" style="border-color:var(--color-gold-glow); box-shadow:var(--glow-gold-lg);">
+      <button id="close-secret-modal" class="modal-close-btn">&times;</button>
+      <div style="font-size:3.5rem; margin-bottom:12px;">🗝️</div>
+      <h2 style="font-family:var(--font-display); color:var(--color-gold-glow); margin-bottom:12px;">
+        Secret Sanctum Unlocked!
+      </h2>
+      <p style="color:var(--color-parchment-light); font-size:1.05rem; margin-bottom:20px;">
+        Congratulations, observant sorcerer! You found the Golden Key hidden in the archives by Codecell.
+      </p>
+      <div style="background:rgba(243,198,105,0.12); border:1px dashed var(--color-gold-primary); padding:16px; border-radius:12px; margin-bottom:20px; font-family:var(--font-runic); color:var(--color-gold-primary);">
+        ✦ CODECELL VIP PERK: Fast-Track Application Review & Free Golden Wand Swag Box at CYRUS 2026! ✦
+      </div>
+      <button onclick="document.getElementById('secret-sanctum-modal').classList.remove('active');" class="btn-primary-magical">
+        Claim VIP Badge & Return
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/easter-eggs.js"></script>
+  <script src="js/map-timeline.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

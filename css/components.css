@@ -1,0 +1,923 @@
+/* ==========================================================================
+   CYRUS HACKATHON - SPECIALIZED COMPONENTS & 3D UNFOLDING MARAUDER'S MAP
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HALL OF TRIALS (TRACK CARDS & ARTIFACTS)
+   ========================================================================== */
+.trials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.trial-artifact-card {
+  background: linear-gradient(135deg, rgba(14, 17, 38, 0.9), rgba(10, 11, 22, 0.95));
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: var(--glass-backdrop);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.trial-artifact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-primary), transparent);
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.trial-artifact-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--color-gold-primary);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), var(--glow-gold-md);
+}
+
+.trial-artifact-card:hover::before {
+  opacity: 1;
+}
+
+.artifact-icon-box {
+  width: 64px;
+  height: 64px;
+  background: rgba(243, 198, 105, 0.1);
+  border: 1px solid var(--color-gold-primary);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  color: var(--color-gold-primary);
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 15px rgba(243, 198, 105, 0.2), var(--glow-gold-sm);
+  transition: transform 0.4s ease;
+}
+
+.trial-artifact-card:hover .artifact-icon-box {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.trial-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--color-parchment-light);
+  margin-bottom: 12px;
+}
+
+.trial-artifact-name {
+  font-family: var(--font-runic);
+  font-size: 0.85rem;
+  color: var(--color-arcane-cyan);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.trial-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+
+.trial-perks-list {
+  list-style: none;
+  border-top: 1px dashed rgba(243, 198, 105, 0.2);
+  padding-top: 16px;
+}
+
+.trial-perks-list li {
+  font-size: 0.88rem;
+  color: var(--color-parchment-aged);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   2. STRIKING CENTER-ORIENTED GRIMOIRE CODEX (THE LIBRARY)
+   ========================================================================== */
+
+.grimoire-interactive-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  perspective: 1200px;
+  text-align: center;
+}
+
+.grimoire-codex-book {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  background: linear-gradient(135deg, rgba(246, 235, 212, 0.96), rgba(232, 215, 181, 0.92));
+  color: #2c1d11;
+  border: 4px double #7c5424;
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 35px rgba(124, 84, 36, 0.25);
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+  contain: content;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .grimoire-codex-book {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Book Spine */
+.grimoire-codex-book::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 43.5%;
+  width: 16px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(74, 47, 19, 0.25), rgba(74, 47, 19, 0.45), rgba(74, 47, 19, 0.25));
+  z-index: 5;
+  pointer-events: none;
+}
+
+@media (max-width: 850px) {
+  .grimoire-codex-book::before {
+    display: none;
+  }
+}
+
+/* Left Page */
+.grimoire-left-page {
+  padding: 40px 30px;
+  border-right: 1px dashed #7c5424;
+  background: rgba(246, 235, 212, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.grimoire-left-page > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toc-title-heading {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #3b1e05;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #7c5424;
+  padding-bottom: 8px;
+  text-align: center;
+  width: 100%;
+  letter-spacing: 1px;
+}
+
+.grimoire-search-box {
+  position: relative;
+  margin: 0 auto 20px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.grimoire-search-input {
+  width: 100%;
+  padding: 10px 16px 10px 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #7c5424;
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: #2c1d11;
+  outline: none;
+  text-align: center;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.grimoire-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #7c5424;
+}
+
+/* Chapter Navigation Buttons */
+.chapter-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  width: 100%;
+  align-items: center;
+}
+
+.chapter-nav-item {
+  padding: 14px 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(243, 225, 195, 0.9));
+  border: 2px solid #7c5424;
+  border-radius: 16px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3b1e05;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(74, 47, 19, 0.15);
+}
+
+.chapter-nav-item:hover,
+.chapter-nav-item.active {
+  background: linear-gradient(135deg, #7c5424, #4a2f13);
+  color: #f6ebd4;
+  border-color: #3b1e05;
+  box-shadow: 0 8px 20px rgba(74, 47, 19, 0.4), 0 0 15px rgba(243, 198, 105, 0.4);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.chapter-runic-num {
+  font-family: var(--font-runic);
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Right Page */
+.grimoire-right-page {
+  padding: 40px 36px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.grimoire-chapter-content {
+  display: none;
+  animation: pageFlip 0.4s ease forwards;
+  width: 100%;
+  text-align: center;
+}
+
+.grimoire-chapter-content.active {
+  display: block;
+}
+
+@keyframes pageFlip {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.chapter-heading {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 900;
+  color: #3b1e05;
+  margin: 0 auto 20px;
+  padding-bottom: 12px;
+  text-align: center;
+  position: relative;
+  display: block;
+  width: 100%;
+  text-shadow: 1px 1px 2px rgba(243, 198, 105, 0.4), 0 2px 4px rgba(0, 0, 0, 0.15);
+  letter-spacing: 1px;
+}
+
+.chapter-heading::after {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #7c5424, transparent);
+  margin: 10px auto 0;
+  box-shadow: 0 0 8px rgba(124, 84, 36, 0.4);
+}
+
+.chapter-text-body {
+  font-size: 1.05rem;
+  color: #3b240e;
+  line-height: 1.7;
+  margin: 0 auto 18px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.chapter-bullets-list {
+  list-style-position: inside;
+  margin: 0 auto 20px;
+  color: #3b240e;
+  text-align: center;
+  padding: 0;
+  max-width: 480px;
+  font-size: 1rem;
+}
+
+.chapter-bullets-list li {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Centered Spell Generator */
+.spell-generator-card {
+  margin: 20px auto 0;
+  background: rgba(124, 84, 36, 0.12);
+  border: 1px dashed #7c5424;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  width: 100%;
+  max-width: 340px;
+}
+
+.cast-spell-btn {
+  background: linear-gradient(135deg, #7c5424, #4a2f13);
+  color: #f6ebd4;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+  margin: 0 auto;
+}
+
+.cast-spell-btn:hover {
+  transform: scale(1.06);
+}
+
+.generated-spell-result {
+  margin-top: 10px;
+  font-family: var(--font-runic);
+  font-size: 0.95rem;
+  color: #8c271e;
+  min-height: 24px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. 3D UNFOLDING MARAUDER'S MAP TIMELINE
+   ========================================================================== */
+
+.marauders-map-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f3e5c8 0%, #e8d3aa 50%, #dfc79b 100%);
+  color: #3b240e;
+  border: 4px double #5c3a16;
+  border-radius: 24px;
+  padding: 50px 30px;
+  position: relative;
+  box-shadow: inset 0 0 40px rgba(74, 47, 19, 0.3), 0 20px 50px rgba(0, 0, 0, 0.85);
+  text-align: center;
+  
+  /* Initial Folded Parchment State */
+  transform: perspective(1200px) rotateX(-45deg) scale(0.85);
+  opacity: 0;
+  max-height: 120px;
+  overflow: hidden;
+  filter: blur(6px);
+  transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.9s ease,
+              max-height 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s ease;
+}
+
+/* Open Unfolded Map State Triggered on Scroll */
+.marauders-map-container.map-unfolded {
+  transform: perspective(1200px) rotateX(0deg) scale(1);
+  opacity: 1;
+  max-height: 2500px;
+  filter: blur(0px);
+}
+
+.marauders-map-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px dashed #7c5424;
+  padding-bottom: 20px;
+}
+
+.marauders-banner-tag {
+  font-family: var(--font-runic);
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  color: #7c5424;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.marauders-map-title {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: #402409;
+  font-weight: 700;
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
+.marauders-quote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #613e18;
+  margin-top: 6px;
+}
+
+/* Vertical Timeline Container */
+.marauders-vertical-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Connecting Vertical Dashed Line */
+.marauders-vertical-timeline::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  border-left: 2px dashed #7c5424;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Vertical Milestone Cards */
+.marauders-vertical-card {
+  background: rgba(246, 235, 212, 0.92);
+  border: 2px solid #7c5424;
+  border-radius: 18px;
+  padding: 28px 32px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 4px 8px 20px rgba(74, 47, 19, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.marauders-map-container.map-unfolded .marauders-vertical-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+}
+
+.marauders-vertical-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 6px 14px 30px rgba(74, 47, 19, 0.35);
+  background: #fbf3e2;
+}
+
+.ink-stamp-badge {
+  display: inline-block;
+  font-family: var(--font-runic);
+  font-size: 0.8rem;
+  padding: 4px 14px;
+  background: #7c5424;
+  color: #f6ebd4;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.marauders-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: #3b240e;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.marauders-card-date {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #8c271e;
+  margin-bottom: 12px;
+}
+
+.marauders-card-desc {
+  font-size: 0.95rem;
+  color: #4a331c;
+  line-height: 1.6;
+}
+
+/* Animated Vertical Footstep Walking Path */
+.vertical-footprints-path {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 1.2rem;
+  color: #7c5424;
+  opacity: 0.85;
+}
+
+.vertical-footprints-path span {
+  display: inline-block;
+  animation: verticalFootstep 1.5s ease-in-out infinite alternate;
+}
+
+.vertical-footprints-path span:nth-child(2) { animation-delay: 0.3s; }
+.vertical-footprints-path span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes verticalFootstep {
+  0% { opacity: 0.3; transform: translateY(0) scale(0.8); }
+  100% { opacity: 1; transform: translateY(6px) scale(1.1); }
+}
+
+/* ==========================================================================
+   4. GRAND TOURNAMENT (PRIZE TREASURE CHESTS & PERFECT LETTER SPACING)
+   ========================================================================== */
+
+.prizes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+.prize-chest-card {
+  background: linear-gradient(145deg, rgba(20, 24, 50, 0.9), rgba(8, 10, 20, 0.95));
+  border: 2px solid var(--color-gold-deep);
+  border-radius: 24px;
+  padding: 36px 24px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.prize-chest-card.featured {
+  border-color: var(--color-gold-primary);
+  transform: scale(1.05);
+  box-shadow: var(--glow-gold-md);
+}
+
+.prize-chest-card:hover {
+  transform: translateY(-10px) scale(1.06);
+  box-shadow: var(--glow-gold-lg);
+}
+
+.prize-relic-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  display: inline-block;
+  filter: drop-shadow(0 0 15px var(--color-gold-glow));
+  transition: transform 0.4s ease;
+}
+
+.prize-chest-card:hover .prize-relic-icon {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+.prize-rank-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-gold-primary);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  font-variant-ligatures: none;
+  word-spacing: 4px;
+}
+
+.prize-amount {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: var(--glow-gold-sm);
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+  font-variant-ligatures: none;
+  word-spacing: 4px;
+}
+
+/* ==========================================================================
+   5. THE GUILD (MENTOR PORTRAITS & EYE TRACKING)
+   ========================================================================== */
+
+.guild-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+.mentor-portrait-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.portrait-frame-wrapper {
+  background: rgba(14, 17, 38, 0.9);
+  border: 3px solid var(--color-gold-deep);
+  border-radius: 20px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+}
+
+.mentor-portrait-card:hover .portrait-frame-wrapper {
+  border-color: var(--color-gold-primary);
+  box-shadow: var(--glow-gold-md);
+}
+
+.portrait-img-box {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #090c19;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.portrait-avatar-svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.mentor-name {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-parchment-light);
+  margin-bottom: 4px;
+}
+
+.mentor-role {
+  font-family: var(--font-runic);
+  font-size: 0.85rem;
+  color: var(--color-gold-primary);
+}
+
+/* ==========================================================================
+   6. THE OWL POST (WAX SEAL FAQ & CONTACT)
+   ========================================================================== */
+
+.owl-post-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .owl-post-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faq-letters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wax-sealed-letter {
+  background: rgba(14, 17, 38, 0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wax-seal-badge {
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle, #b91c1c, #7f1d1d);
+  border: 2px solid #fca5a5;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.wax-sealed-letter.open .wax-seal-badge {
+  transform: rotate(180deg) scale(0.9);
+  background: radial-gradient(circle, #047857, #064e3b);
+  border-color: #6ee7b7;
+}
+
+.letter-question {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--color-parchment-light);
+  flex-grow: 1;
+}
+
+.letter-body-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), opacity 0.3s ease;
+  opacity: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  padding-top: 0;
+}
+
+.wax-sealed-letter.open .letter-body-answer {
+  max-height: 400px;
+  opacity: 1;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(243, 198, 105, 0.2);
+  margin-top: 16px;
+}
+
+/* Contact Dispatch Form */
+.owl-dispatch-card {
+  background: linear-gradient(145deg, rgba(246, 235, 212, 0.96), rgba(232, 215, 181, 0.92));
+  color: var(--color-text-dark);
+  border-radius: 20px;
+  padding: 36px;
+  border: 2px solid var(--color-parchment-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+.dispatch-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: #4a2f13;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.dispatch-subtitle {
+  font-size: 0.95rem;
+  color: #614220;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.magic-input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.magic-input-group label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: #4a2f13;
+  margin-bottom: 6px;
+}
+
+.magic-input-field {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-parchment-border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #2c1d11;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.magic-input-field:focus {
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(124, 92, 45, 0.4);
+}
+
+/* ==========================================================================
+   7. MODAL DIALOGS (SECRET SANCTUM & REGISTRATION)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(3, 4, 8, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: var(--z-modal);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-window {
+  background: linear-gradient(135deg, rgba(18, 22, 48, 0.95), rgba(8, 10, 24, 0.98));
+  border: 2px solid var(--color-gold-primary);
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+  box-shadow: var(--glow-gold-lg);
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+}
+
+.modal-backdrop.active .modal-window {
+  transform: scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--color-gold-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   8. CUSTOM WAND CURSOR & PARTICLES
+   ========================================================================== */
+
+#wand-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-10%, -10%);
+}
+
+.wand-tip-glow {
+  width: 10px;
+  height: 10px;
+  background: var(--color-gold-glow);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--color-gold-glow), 0 0 25px var(--color-arcane-cyan);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
